@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Assessment Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<div class="container">
+
+<h2>Step 1: Preliminary Result</h2>
+
+<p><b>Age Group:</b> {{age_group}}</p>
+<p><b>Questionnaire Score:</b> {{score}}</p>
+<p><b>ML Initial Prediction:</b> {{ml_risk}}</p>
+<p><b>Current Risk Status:</b> <span class="risk-label {{risk.lower()}}">{{risk}}</span></p>
+<p><b>Confidence:</b> ({{confidence_level}})</p>
+
+<h3>Reasons:</h3>
+<ul>
+{% for r in reasons %}
+<li>{{r}}</li>
+{% endfor %}
+</ul>
+<h3>Recommended Activities:</h3>
+
+<ul>
+{% for rec in recommendation_list %}
+<li>{{ rec }}</li>
+{% endfor %}
+</ul>
+
+<p><b>Suggestion:</b> {{suggestion}}</p>
+
+<hr>
+
+{% if video_needed %}
+<div class="video-section" style="background-color: #fff4f4; padding: 20px; border: 1px solid #ffcccc; border-radius: 8px;">
+    <h3 style="color: #d9534f;">⚠️ Phase 2: Video Screening Required</h3>
+    <p>Based on the initial score, a hybrid video analysis is needed to refine the results. Please record a 60-90 second video of the child.</p>
+    
+    <!-- IMPORTANT: enctype is required for video uploads -->
+    <form action="/upload_video" method="POST" enctype="multipart/form-data">
+        <label for="video"><b>Select Video for AI Analysis:</b></label><br><br>
+        <input type="file" name="video" id="video" accept="video/*" required>
+        <br><br>
+        <button type="submit" style="background-color: #d9534f; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer;">
+            Start AI Video Processing
+        </button>
+    </form>
+</div>
+{% else %}
+<p style="color:green;"><b>✅ Assessment Complete: No further video screening needed.</b></p>
+{% endif %}
+
+<br>
+<a href="/">🔁 Reassess (Clear Data)</a>
+
+</div>
+</body>
+</html>

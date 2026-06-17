@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Autism Screening</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+```
+<h2>Autism Screening Form</h2>
+
+<form action="/predict" method="post">
+
+    <label><b>Child Name:</b></label><br>
+    <input type="text" name="child_name" required>
+    <br><br>
+
+    <label><b>Age (months):</b></label><br>
+    <input type="number" name="age" required>
+    <br><br>
+
+    {% set questions = [
+    "Child avoids eye contact",
+    "Child gets easily distracted",
+    "Child tries to communicate using sounds or words",
+    "Child imitates sounds or actions",
+    "Child uses gestures (pointing, waving)",
+    "Child shows delayed speech development",
+    "Child rarely responds to instructions",
+    "Child shows interest in playing with others",
+    "Child smiles back when smiled at",
+    "Child shares toys or interests",
+    "Child prefers to play alone",
+    "Child avoids social interaction",
+    "Child shows repetitive movements",
+    "Child gets upset with routine changes",
+    "Child shows unusual attachment to objects",
+    "Child has difficulty focusing",
+    "Child shows limited interest in surroundings",
+    "Child responds when name is called",
+    "Child looks at objects when pointed",
+    "Child try to communicate by self"
+    ] %}
+
+    {% for i in range(1,21) %}
+
+    <div class="question">
+
+        <p><b>Q{{i}}:</b> {{ questions[i-1] }}</p>
+
+        <input type="radio" name="q{{i}}" value="0" required>
+        Definitely Disagree<br>
+
+        <input type="radio" name="q{{i}}" value="1">
+        Slightly Disagree<br>
+
+        <input type="radio" name="q{{i}}" value="2">
+        Neutral<br>
+
+        <input type="radio" name="q{{i}}" value="3">
+        Slightly Agree<br>
+
+        <input type="radio" name="q{{i}}" value="4">
+        Definitely Agree<br>
+
+    </div>
+
+    <br>
+
+    {% endfor %}
+
+    <button type="submit">Submit Assessment</button>
+
+</form>
+```
+
+</div>
+
+</body>
+</html>
